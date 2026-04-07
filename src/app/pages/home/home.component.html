@@ -1,0 +1,101 @@
+<section class="hero-section">
+  <div class="container">
+    <div class="row">
+      <!-- Left Content -->
+      <div class="col-left">
+        <div class="hero-text">
+          <h2 class="sub-title">Easy Way To Success</h2>
+          <h1 class="main-title">
+            <span class="rotating-text" *ngIf="showService()">{{ currentService() }}</span>
+          </h1>
+          <p class="description">
+            We've designed our entire process and products around providing everything a small businesses needs when they're starting out – ensuring that working with us is always a quick, easy and hassle-free experience.
+          </p>
+          <div class="hero-buttons">
+            <button class="btn btn-gradient">Schedule a Call »</button>
+            <button class="btn btn-outline">Our Portfolio »</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Right Content -->
+      <div class="col-right">
+        <div class="image-wrapper">
+          <div class="circle-bg"></div>
+          <img src="/assets/images/hero-woman.png" alt="Software Development" class="hero-img">
+          
+          <!-- Floating Cards -->
+          <div class="stat-card sales-card">
+            <div class="stat-icon">
+               <span class="icon-box">📊</span>
+            </div>
+            <div class="stat-content">
+              <span class="stat-label">Sale Increases</span>
+              <span class="stat-value">+128%</span>
+            </div>
+          </div>
+
+          <div class="stat-card traffic-card shadow-sm">
+             <div class="card-header">
+                <span class="card-title">New Traffic</span>
+                <span class="card-subtitle">This Month</span>
+             </div>
+             <div class="chart-container">
+                <svg viewBox="0 0 100 40" class="mini-chart">
+                  <path d="M0 35 Q 25 35, 40 20 T 80 15 T 100 5" fill="none" stroke="#2575fc" stroke-width="2"/>
+                  <circle cx="100" cy="5" r="3" fill="#2575fc"/>
+                </svg>
+             </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Floating Call Button -->
+  <div class="floating-call">
+     <div class="call-btn">📞</div>
+  </div>
+
+  <!-- Floating WhatsApp -->
+  <div class="floating-contact">
+     <div class="chat-bubble">Chat with us!</div>
+     <div class="whatsapp-btn">💬</div>
+  </div>
+</section>
+
+<!-- Portfolio Section -->
+<section class="portfolio-section">
+  <div class="container">
+    <div class="section-header">
+      <h2 class="section-title">We Make Designs That Leads & Inspire</h2>
+      <p class="section-subtitle">Showcasing our creative vision through impactful designs.</p>
+    </div>
+
+    <div class="carousel-scene" 
+         (mousedown)="onDragStart($event)" 
+         (mousemove)="onDragMove($event)" 
+         (mouseup)="onDragEnd()" 
+         (mouseleave)="onDragEnd()"
+         (touchstart)="onDragStart($event)" 
+         (touchmove)="onDragMove($event)" 
+         (touchend)="onDragEnd()">
+      <div class="carousel-container" [style.transform]="'rotateY(' + currentRotation + 'deg)'">
+        <div class="carousel-card" *ngFor="let project of projects; let i = index" 
+             [style.--index]="i" [style.--total]="projects.length"
+             [class.active]="i === activeIndex">
+          <div class="card-inner">
+            <div class="card-logo" draggable="false">{{ project.logo }}</div>
+            <h3 class="card-title">{{ project.name }}</h3>
+          </div>
+          <!-- Branded Red Success Overlay -->
+          <div class="active-overlay" *ngIf="i === activeIndex">
+             <div class="overlay-brand">MBR Digitech</div>
+             <div class="stats-text">{{ project.stats }}</div>
+             <div class="stats-label">{{ project.statsLabel }}</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>

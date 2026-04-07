@@ -1,0 +1,20 @@
+<div class="admin-wrapper">
+  <app-sidebar></app-sidebar>
+
+  <div class="main-content">
+    <header class="admin-header">
+      <div class="header-left">
+        <button class="toggle-btn">☰</button>
+        <span class="breadcrumb">Dashboard / Overview</span>
+      </div>
+      <div class="header-right">
+        <span class="user-info">Welcome, <strong>Admin</strong></span>
+        <button (click)="logout()" class="btn-logout">Logout</button>
+      </div>
+    </header>
+
+    <main class="content-area">
+      <router-outlet></router-outlet>
+    </main>
+  </div>
+</div>

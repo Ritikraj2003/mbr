@@ -1,0 +1,83 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Poppins:wght@300;400;500;600;700;800&display=swap');
+
+:root {
+  --primary: #5c190f;        /* Maroon from logo */
+  --primary-dark: #3a100a;
+  --secondary: #a17b35;      /* Gold from logo */
+  --secondary-light: #c5a66a;
+  --accent: #8d6e38;
+  --text-dark: #2d1a16;      /* Dark brown based text */
+  --text-light: #5c190f;
+  --bg-light: #ffffff;
+  --bg-soft: #f9f6f1;        /* Light beige neutral */
+  --gradient-main: linear-gradient(135deg, #fdfcfb 0%, #f9f6f1 100%);
+  --shadow: 0 10px 30px rgba(92, 25, 15, 0.08); /* Subtle maroon shadow */
+  --glass: rgba(255, 255, 255, 0.85);
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: 'Inter', sans-serif;
+  color: var(--text-dark);
+  background-color: var(--bg-light);
+  line-height: 1.6;
+}
+
+h1, h2, h3, h4, h5, h6 {
+  font-family: 'Poppins', sans-serif;
+  font-weight: 700;
+  color: var(--primary);
+}
+
+a {
+  text-decoration: none;
+  transition: all 0.3s ease;
+}
+
+ul {
+  list-style: none;
+}
+
+img {
+  max-width: 100%;
+  height: auto;
+}
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.8rem 2.2rem;
+  border-radius: 50px;
+  font-weight: 700;
+  font-size: 1rem;
+  cursor: pointer;
+  border: none;
+  transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+  
+  &:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 12px 25px rgba(92, 25, 15, 0.2);
+  }
+}
+
+.btn-gradient {
+  background: linear-gradient(90deg, var(--primary) 0%, var(--secondary) 100%);
+  color: white;
+}
+
+.btn-outline {
+  background: transparent;
+  color: var(--primary);
+  border: 2px solid var(--primary);
+  
+  &:hover {
+    background: var(--primary);
+    color: white;
+  }
+}
