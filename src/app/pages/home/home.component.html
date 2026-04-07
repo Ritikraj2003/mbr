@@ -52,24 +52,15 @@
     </div>
   </div>
 
-  <!-- Floating Call Button -->
-  <div class="floating-call">
-     <div class="call-btn">📞</div>
-  </div>
-
-  <!-- Floating WhatsApp -->
-  <div class="floating-contact">
-     <div class="chat-bubble">Chat with us!</div>
-     <div class="whatsapp-btn">💬</div>
-  </div>
 </section>
 
 <!-- Portfolio Section -->
 <section class="portfolio-section">
   <div class="container">
     <div class="section-header">
-      <h2 class="section-title">We Make Designs That Leads & Inspire</h2>
-      <p class="section-subtitle">Showcasing our creative vision through impactful designs.</p>
+      <span class="section-overline">Showcase</span>
+      <h2 class="trust-title-large">We Make Designs That Leads & Inspire</h2>
+      <div class="trust-accent-line"></div>
     </div>
 
     <div class="carousel-scene" 
@@ -80,19 +71,118 @@
          (touchstart)="onDragStart($event)" 
          (touchmove)="onDragMove($event)" 
          (touchend)="onDragEnd()">
-      <div class="carousel-container" [style.transform]="'rotateY(' + currentRotation + 'deg)'">
+      <div class="carousel-container">
         <div class="carousel-card" *ngFor="let project of projects; let i = index" 
              [style.--index]="i" [style.--total]="projects.length"
+             [style.--offset]="getOffset(i)"
+             [style.--brand-color]="project.color"
              [class.active]="i === activeIndex">
           <div class="card-inner">
-            <div class="card-logo" draggable="false">{{ project.logo }}</div>
-            <h3 class="card-title">{{ project.name }}</h3>
+            <img [src]="project.image" [alt]="project.name" class="card-image-full" draggable="false">
+            <div class="card-overlay">
+              <span class="project-name">{{ project.name }}</span>
+            </div>
           </div>
-          <!-- Branded Red Success Overlay -->
-          <div class="active-overlay" *ngIf="i === activeIndex">
-             <div class="overlay-brand">MBR Digitech</div>
-             <div class="stats-text">{{ project.stats }}</div>
-             <div class="stats-label">{{ project.statsLabel }}</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+</section>
+
+<!-- Our Services Section -->
+<section class="services-section">
+  <div class="container">
+    <div class="section-header">
+      <span class="overline">OUR SERVICES</span>
+      <h2 class="main-title">We Can <span class="highlight">Offer</span> You The Best</h2>
+    </div>
+    
+    <div class="services-grid">
+      <div *ngFor="let s of services" class="service-card-scene">
+        <div class="service-card-inner">
+          <!-- Front -->
+          <div class="card-front" [style.--bg-color]="s.color" [style.--icon]="'\'' + s.icon + '\''">
+            <div class="icon-circle">{{ s.icon }}</div>
+            <h3 class="service-title">{{ s.title }}</h3>
+          </div>
+          <!-- Back -->
+          <div class="card-back" [style.--bg-color]="s.color">
+            <p class="service-desc">{{ s.desc }}</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Standard Work Process Section -->
+<section class="work-process-section">
+  <div class="container">
+    <div class="section-header">
+      <h2 class="main-title">We Always Follow The <span class="highlight">Standard Work Process</span></h2>
+      <p class="subtitle">We solve clients' projects in a simple & efficient way</p>
+    </div>
+
+    <div class="process-flow-container">
+      <!-- Decorative Serpentine Path (SVG) -->
+      <svg class="process-svg" viewBox="0 0 1200 500" preserveAspectRatio="none">
+        <path d="M 200 120 C 400 20, 800 220, 1000 120" class="flow-line desktop-only" />
+        <path d="M 1000 120 C 1150 220, 1150 320, 1000 420" class="flow-line desktop-only" />
+        <path d="M 1000 420 C 800 320, 400 520, 200 420" class="flow-line desktop-only" />
+      </svg>
+
+      <div class="process-grid">
+        <div *ngFor="let step of workProcess" class="process-step" [class]="'step-' + step.id">
+          <div class="step-badge" [style.background]="step.color">
+            {{ step.id }}
+          </div>
+          <h3 class="step-title">{{ step.title }}</h3>
+          <p class="step-desc">{{ step.desc }}</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ── Testimonials ────────────────────────────────── -->
+<section class="testimonials-section">
+  <div class="section-header container">
+    <span class="section-badge">What Our Clients Say</span>
+    <h2 class="main-title">Real Results. <span class="highlight">Real Reviews.</span></h2>
+    <p class="subtitle">Trusted by startups, enterprises, and everything in between.</p>
+  </div>
+
+  <!-- Infinite marquee track -->
+  <div class="marquee-wrapper">
+    <div class="marquee-track">
+      <!-- First set -->
+      <div class="testimonial-card" *ngFor="let t of testimonials">
+        <div class="quote-icon">"</div>
+        <div class="star-row">
+          <span class="star" *ngFor="let s of [1,2,3,4,5]">★</span>
+        </div>
+        <p class="feedback-text">{{ t.feedback }}</p>
+        <div class="client-info">
+          <div class="client-avatar">{{ t.avatar }}</div>
+          <div class="client-meta">
+            <strong>{{ t.name }}</strong>
+            <span>{{ t.role }}, {{ t.company }}</span>
+          </div>
+        </div>
+      </div>
+      <!-- Duplicate set for seamless loop -->
+      <div class="testimonial-card" *ngFor="let t of testimonials">
+        <div class="quote-icon">"</div>
+        <div class="star-row">
+          <span class="star" *ngFor="let s of [1,2,3,4,5]">★</span>
+        </div>
+        <p class="feedback-text">{{ t.feedback }}</p>
+        <div class="client-info">
+          <div class="client-avatar">{{ t.avatar }}</div>
+          <div class="client-meta">
+            <strong>{{ t.name }}</strong>
+            <span>{{ t.role }}, {{ t.company }}</span>
           </div>
         </div>
       </div>

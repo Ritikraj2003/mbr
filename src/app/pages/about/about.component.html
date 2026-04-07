@@ -1,21 +1,206 @@
-<div class="about-container">
-  <section class="banner">
-    <h2>About Us</h2>
-  </section>
-  <section class="content-section">
-    <div class="text-content">
-      <h3>Our Story</h3>
-      <p>Founded in 2024, our company has grown from a small startup to a leading provider of innovative solutions. Our mission is to empower businesses with the tools they need to succeed in a digital world.</p>
-      <p>We believe in integrity, collaboration, and continuous improvement. Our team of experts is dedicated to delivering high-quality products and services that meet the unique needs of our clients.</p>
+<div class="about-page-wrapper">
+  <!-- Hero Section -->
+  <section class="about-hero">
+    <div class="hero-content">
+      <span class="golden-overline">Established 2024</span>
+      <h1>About MBR – Your 360° Elite Digital Growth Partner</h1>
+      <p>Building high-performance digital ecosystems for startups, personal brands, and visionary businesses.</p>
     </div>
-    <div class="vision-mission">
-      <div class="vision">
-        <h4>Our Vision</h4>
-        <p>To be the world's most trusted partner for business transformation through technology.</p>
+  </section>
+
+  <!-- Partner/Client Section -->
+  <section class="partner-logos">
+    <div class="container">
+      <div class="section-title-center">
+        <span class="gold-text-small">Trusted Partnerships</span>
+        <h2>Our Clients</h2>
+        <p class="section-subtitle">From startups to enterprise brands — we build long-term digital partnerships.</p>
       </div>
-      <div class="mission">
-        <h4>Our Mission</h4>
-        <p>To deliver exceptional value through innovative solutions and unparalleled customer service.</p>
+      <div class="client-grid">
+        <div class="client-card" *ngFor="let client of clients; let i = index" [style.--card-color]="client.color"
+          [style.animation-delay]="(i * 0.1) + 's'">
+          <div class="card-shine"></div>
+          <div class="client-abbr">{{ client.abbr }}</div>
+          <div class="client-info">
+            <h4>{{ client.name }}</h4>
+            <span>{{ client.industry }}</span>
+          </div>
+          <div class="card-border-glow"></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Who We Are -->
+  <section class="who-we-are">
+    <div class="container two-col">
+      <div class="image-box">
+        <div class="glow-effect"></div>
+        <img src="assets/images/portfolio/analytics.png" alt="Who We Are" class="about-img">
+      </div>
+      <div class="text-box">
+        <span class="accent-line"></span>
+        <h2>Who we are?</h2>
+        <p>MBR is more than just a marketing agency — we are strategists, storytellers, creators, and growth drivers.
+        </p>
+        <p>Founded with the belief that every business deserves a powerful digital presence, we help brands build
+          credibility, connect with their audience, and scale effectively across online platforms.</p>
+        <div class="leverage-list">
+          <div class="list-item"><span>•</span> Real Lead Generation</div>
+          <div class="list-item"><span>•</span> Measurable Growth</div>
+          <div class="list-item"><span>•</span> Long-term Authority</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Mission & Vision -->
+  <section class="mission-vision">
+
+    <!-- Row 1: Mission text (left) | Image (right) -->
+    <div class="container mv-row-container">
+      <div class="mv-text-col">
+        <span class="accent-line"></span>
+        <h3>Our Mission</h3>
+        <p>To help businesses grow digitally with measurable results through expert strategy, creative execution, and
+          ethical performance marketing.</p>
+        <ul class="custom-list">
+          <li>ROI-Driven Marketing</li>
+          <li>Scroll-Stopping Content</li>
+          <li>Conversion-Optimized Systems</li>
+        </ul>
+      </div>
+      <div class="mv-img-col">
+        <img src="assets/images/portfolio/analytics.png" alt="Our Mission">
+      </div>
+    </div>
+
+    <!-- Row 2: Image (left) | Vision text (right) -->
+    <div class="container mv-row-container reverse">
+      <div class="mv-text-col">
+        <span class="accent-line"></span>
+        <h3>Our Vision</h3>
+        <p>To empower every startup and business across India with affordable, effective, and performance-driven digital
+          solutions — making digital growth simple and impactful.</p>
+        <ul class="custom-list">
+          <li>Digital Visibility for All</li>
+          <li>Small Business Authority</li>
+          <li>Global Scalability</li>
+        </ul>
+      </div>
+      <div class="mv-img-col">
+        <img src="assets/images/portfolio/seo.png" alt="Our Vision">
+      </div>
+    </div>
+
+  </section>
+
+  <!-- Elite Values — Road Map Journey -->
+  <section class="elite-values">
+    <div class="container">
+      <div class="section-title-center">
+        <span class="gold-text-small">Our Core Beliefs</span>
+        <h2>Values that drive Elite Performance</h2>
+      </div>
+
+      <div class="road-map">
+
+        <!-- Row 1: Steps 1, 2, 3 (left to right) -->
+        <div class="road-row row-forward">
+          <div class="road-step" *ngFor="let v of values.slice(0, 3); let i = index">
+            <div class="step-bubble" [class.gold]="i % 2 === 1">{{ v.num }}</div>
+            <h4>{{ v.title }}</h4>
+            <p>{{ v.desc }}</p>
+          </div>
+
+          <!-- Dashed path Row 1 -->
+          <div class="road-path path-row1">
+            <svg viewBox="0 0 900 80" preserveAspectRatio="none">
+              <path d="M150 20 C300 5, 400 5, 500 20 C600 35, 700 35, 750 20" stroke="#c0a070" stroke-width="2.5"
+                stroke-dasharray="10 7" fill="none" stroke-linecap="round" class="road-dash" />
+            </svg>
+          </div>
+        </div>
+
+        <!-- Connector: right side vertical curve to row 2 -->
+        <div class="road-connector">
+          <svg viewBox="0 0 200 80" preserveAspectRatio="none">
+            <path d="M150 0 C170 30, 170 50, 150 80" stroke="#c0a070" stroke-width="2.5" stroke-dasharray="10 7"
+              fill="none" stroke-linecap="round" class="road-dash" />
+          </svg>
+        </div>
+
+        <!-- Row 2: Steps 6, 5, 4 (left to right visually = reverse journey) -->
+        <div class="road-row row-reverse">
+          <div class="road-step" *ngFor="let v of values.slice(3).reverse(); let i = index">
+            <div class="step-bubble" [class.gold]="i % 2 === 0">{{ v.num }}</div>
+            <h4>{{ v.title }}</h4>
+            <p>{{ v.desc }}</p>
+          </div>
+
+          <!-- Dashed path Row 2 -->
+          <div class="road-path path-row2">
+            <svg viewBox="0 0 900 80" preserveAspectRatio="none">
+              <path d="M150 60 C300 75, 400 75, 500 60 C600 45, 700 45, 750 60" stroke="#c0a070" stroke-width="2.5"
+                stroke-dasharray="10 7" fill="none" stroke-linecap="round" class="road-dash" />
+            </svg>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- Who We Serve -->
+  <section class="who-we-serve-section">
+    <div class="container">
+      <div class="section-title-center">
+        <span class="gold-text-small">Our Audience</span>
+        <h2>Who We Serve</h2>
+        <p class="serve-subtitle">From early-stage founders to enterprise powerhouses — we fuel growth for every kind of
+          brand.</p>
+      </div>
+      <div class="serve-grid">
+        <div class="serve-pill" *ngFor="let item of whoWeServe; let i = index"
+          [style.animation-delay]="(i * 0.08) + 's'">
+          <span class="pill-icon">{{ item.icon }}</span>
+          <span class="pill-label">{{ item.label }}</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+
+
+  <!-- Meet the Founder -->
+  <section class="meet-founder">
+    <div class="container founder-row">
+      <div class="founder-img-col">
+        <div class="founder-img-wrap">
+          <img src="assets/images/ceo.png" alt="MBR Founder">
+          <div class="img-accent-ring"></div>
+        </div>
+      </div>
+      <div class="founder-text-col">
+        <span class="founder-overline">MEET THE FOUNDER</span>
+        <h2>Mukesh Kumar Singh</h2>
+        <span class="founder-title">Founder & CEO, MBR</span>
+        <p>A practitioner who built a ₹3L/month digital agency from the ground up — and now drives measurable results
+          for brands across India with a relentless focus on growth, data, and creativity.</p>
+        <p class="founder-quote">"We don't just run campaigns — we engineer digital success."</p>
+        <a routerLink="/contact" class="founder-cta-btn">Connect With Us</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Final CTA -->
+  <section class="ready-cta">
+    <div class="container">
+      <div class="cta-box">
+        <h2>Ready to Grow Your Brand?</h2>
+        <p>If you're ready to take your business online and accelerate your growth, MBR is your strategic partner for
+          digital success.</p>
+        <button class="gold-action-btn">Start Your Journey Today</button>
       </div>
     </div>
   </section>

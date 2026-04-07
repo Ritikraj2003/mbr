@@ -81,3 +81,87 @@ img {
     color: white;
   }
 }
+
+/* Global Floating Communication Buttons */
+.floating-call {
+  position: fixed;
+  bottom: 25px;
+  left: 25px;
+  z-index: 1000;
+
+  .call-btn {
+    width: 50px;
+    height: 50px;
+    background: #25d366;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: white;
+    font-size: 24px;
+    box-shadow: 0 8px 20px rgba(37, 211, 102, 0.4);
+    text-decoration: none;
+    cursor: pointer;
+    transition: all 0.3s ease;
+
+    &:hover {
+      transform: scale(1.1);
+      color: white;
+    }
+  }
+}
+
+.floating-contact {
+  position: fixed;
+  bottom: 25px;
+  right: 25px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  z-index: 1000;
+  text-decoration: none;
+  color: inherit;
+
+  .chat-bubble {
+    background: white;
+    padding: 8px 15px;
+    border-radius: 10px;
+    box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+    font-size: 0.8rem;
+    font-weight: 700;
+    color: #333;
+    white-space: nowrap;
+    position: relative;
+    border: 1px solid #eee;
+
+    &::after {
+      content: '';
+      position: absolute;
+      right: -6px;
+      top: 50%;
+      transform: translateY(-50%);
+      border-left: 6px solid white;
+      border-top: 6px solid transparent;
+      border-bottom: 6px solid transparent;
+    }
+  }
+
+  .whatsapp-btn {
+    width: 50px;
+    height: 50px;
+    background: #25d366;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: white;
+    font-size: 26px;
+    box-shadow: 0 8px 20px rgba(37, 211, 102, 0.4);
+    cursor: pointer;
+    transition: all 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+
+    &:hover {
+      transform: scale(1.1) rotate(10deg);
+    }
+  }
+}

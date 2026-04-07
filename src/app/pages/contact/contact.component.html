@@ -1,65 +1,127 @@
-<div class="contact-container">
-  <h2>Contact Us</h2>
-  <p class="subtitle">Have questions? Reach out to us and we'll get back to you shortly.</p>
-
-  <div class="contact-wrapper">
-    <form [formGroup]="contactForm" (ngSubmit)="onSubmit()" class="contact-form shadow-sm">
-      <div class="form-group">
-        <label for="name">Name</label>
-        <input type="text" id="name" formControlName="name" placeholder="Your full name" class="form-control">
-        <div *ngIf="contactForm.get('name')?.touched && contactForm.get('name')?.invalid" class="error-msg">
-          Name is required (min 3 characters).
-        </div>
-      </div>
-
-      <div class="form-group">
-        <label for="email">Email</label>
-        <input type="email" id="email" formControlName="email" placeholder="Email address" class="form-control">
-        <div *ngIf="contactForm.get('email')?.touched && contactForm.get('email')?.invalid" class="error-msg">
-          Please enter a valid email address.
-        </div>
-      </div>
-
-      <div class="form-group">
-        <label for="subject">Subject</label>
-        <select id="subject" formControlName="subject" class="form-control">
-          <option value="">Select a subject</option>
-          <option value="General Inquiry">General Inquiry</option>
-          <option value="Service Request">Service Request</option>
-          <option value="Feedback">Feedback</option>
-        </select>
-      </div>
-
-      <div class="form-group">
-        <label for="message">Message</label>
-        <textarea id="message" formControlName="message" rows="5" placeholder="Your message..." class="form-control"></textarea>
-        <div *ngIf="contactForm.get('message')?.touched && contactForm.get('message')?.invalid" class="error-msg">
-          Message is required (min 10 characters).
-        </div>
-      </div>
-
-      <button type="submit" [disabled]="contactForm.invalid" class="btn-submit">
-        Send Message
-      </button>
-
-      <div *ngIf="submitted" class="success-alert">
-        Thank you for your message! We'll be in touch soon.
-      </div>
-    </form>
-
-    <div class="contact-info">
-      <div class="info-item">
-        <h4>Address</h4>
-        <p>123 Business Avenue, Suite 100<br>New York, NY 10001</p>
-      </div>
-      <div class="info-item">
-        <h4>Email</h4>
-        <p>info@companyname.com</p>
-      </div>
-      <div class="info-item">
-        <h4>Phone</h4>
-        <p>+1 (212) 555-0198</p>
-      </div>
+<div class="contact-page-wrapper">
+  <!-- Hero Tagline -->
+  <div class="contact-hero-tagline">
+    <div class="container">
+      <h2>Ready to take your startup online?</h2>
     </div>
   </div>
+
+  <div class="container">
+    <div class="contact-grid">
+      
+      <!-- Left Column: Information -->
+      <div class="info-column">
+        <h2 class="contact-title-small">Contact Information</h2>
+        <p class="contact-desc">
+          Please complete the form to receive a FREE Quotation for our Services.
+          We will reply as soon as possible.
+        </p>
+
+        <div class="info-grid">
+          <!-- Headquarter Section -->
+          <div class="branch-section">
+            <h3 class="branch-name">Patna HQ</h3>
+            <p class="branch-address">
+              Patna, Ramkrishna Nager,<br>
+              Bihar - 800027
+            </p>
+          </div>
+
+          <!-- Phone Section -->
+          <div class="branch-section">
+            <h4 class="branch-label">Phone no</h4>
+            <p class="branch-detail">
+              <a href="tel:+916205041011">+91 6205041011</a>
+            </p>
+          </div>
+
+          <!-- Official Email Section -->
+          <div class="branch-section">
+            <h4 class="branch-label">Official Email</h4>
+            <p class="branch-detail">
+              <a href="mailto:ritikraj1092002@gmail.com">ritikraj1092002@gmail.com</a>
+            </p>
+          </div>
+
+          <!-- Small Google Map -->
+          <div class="small-map-wrapper shadow-sm">
+            <iframe 
+              src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d14394.757088457813!2d85.1437199!3d25.5824902!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x39ed585ce0927df5%3A0xc6cb108c5c5c5c5c!2sRamkrishna%20Nagar%2C%20Patna%2C%20Bihar!5e0!3m2!1sen!2sin!4v1712510000000!5m2!1sen!2sin" 
+              width="100%" 
+              height="180" 
+              style="border:0; border-radius: 8px;" 
+              allowfullscreen="" 
+              loading="lazy" 
+              referrerpolicy="no-referrer-when-downgrade">
+            </iframe>
+          </div>
+
+          <!-- Decorative Dots (SVG) -->
+          <div class="decorative-dots">
+            <svg width="100" height="100" viewBox="0 0 100 100">
+              <pattern id="dotPattern" x="0" y="0" width="10" height="10" patternUnits="userSpaceOnUse">
+                <circle cx="2" cy="2" r="1.5" fill="var(--secondary)" opacity="0.3"/>
+              </pattern>
+              <rect width="100" height="100" fill="url(#dotPattern)" />
+            </svg>
+          </div>
+        </div>
+      </div>
+
+      <!-- Right Column: Form Card -->
+      <div class="form-column">
+        <div class="contact-card">
+          <span class="card-overline">HAVE QUESTIONS?</span>
+          <h2 class="card-title">Send us a Message</h2>
+          
+          <form [formGroup]="contactForm" (ngSubmit)="onSubmit()" class="mbr-form">
+            <div class="form-group">
+              <input type="text" formControlName="name" placeholder="Name" class="mbr-input">
+              <div *ngIf="contactForm.get('name')?.touched && contactForm.get('name')?.invalid" class="error-text">
+                Name is required (min 3 chars).
+              </div>
+            </div>
+
+            <div class="form-group">
+              <input type="text" formControlName="phone" placeholder="Phone no" class="mbr-input">
+              <div *ngIf="contactForm.get('phone')?.touched && contactForm.get('phone')?.invalid" class="error-text">
+                Enter a valid phone number.
+              </div>
+            </div>
+
+            <div class="form-group">
+              <input type="email" formControlName="email" placeholder="Email" class="mbr-input">
+              <div *ngIf="contactForm.get('email')?.touched && contactForm.get('email')?.invalid" class="error-text">
+                Valid email is required.
+              </div>
+            </div>
+
+            <div class="form-group">
+              <input type="text" formControlName="companyName" placeholder="Company Name" class="mbr-input">
+            </div>
+
+            <div class="form-group">
+              <textarea formControlName="message" placeholder="Message" rows="4" class="mbr-input"></textarea>
+              <div *ngIf="contactForm.get('message')?.touched && contactForm.get('message')?.invalid" class="error-text">
+                Message must be at least 10 chars.
+              </div>
+            </div>
+
+            <button type="submit" [disabled]="contactForm.invalid" class="btn-submit">
+              Submit
+            </button>
+
+            <div *ngIf="submitted" class="success-message">
+              Thank you! Your message has been sent successfully.
+            </div>
+          </form>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+
+  <!-- Decorative Patterns -->
+  <div class="world-map-overlay"></div>
 </div>
