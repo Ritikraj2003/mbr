@@ -11,6 +11,7 @@ import { ServicesComponent } from './services/services.component';
 import { ContactComponent } from './contact/contact.component';
 import { EventsComponent } from './events/events.component';
 import { PublicLayoutComponent } from './public-layout.component';
+import { MasterServicesComponent } from './master-services/master-services.component';
 
 @NgModule({
   declarations: [
@@ -19,13 +20,9 @@ import { PublicLayoutComponent } from './public-layout.component';
     ServicesComponent,
     ContactComponent,
     EventsComponent,
-    PublicLayoutComponent
+    PublicLayoutComponent,
+    MasterServicesComponent,
   ],
-  imports: [
-    CommonModule,
-    PagesRoutingModule,
-    SharedModule,
-    ReactiveFormsModule
-  ]
+  imports: [CommonModule, PagesRoutingModule, SharedModule, ReactiveFormsModule],
 })
-export class PagesModule { }
+export class PagesModule {}

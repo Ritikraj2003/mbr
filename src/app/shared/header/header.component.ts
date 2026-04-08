@@ -6,4 +6,14 @@ import { Component } from '@angular/core';
   styleUrl: './header.component.scss',
   standalone: false
 })
-export class HeaderComponent { }
+export class HeaderComponent {
+  isMenuOpen: boolean = false;
+
+  toggleMenu() {
+    this.isMenuOpen = !this.isMenuOpen;
+  }
+
+  closeMenu() {
+    this.isMenuOpen = false;
+  }
+}

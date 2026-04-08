@@ -1,10 +1,9 @@
 .hero-section {
   position: relative;
-  min-height: calc(100vh - 72px); /* Fill the screen minus header */
   display: flex;
   align-items: center;
   justify-content: center;
-  padding: 40px 0;
+  padding: 100px 0 120px;
   background: var(--bg-soft);
   overflow: hidden;
 
@@ -84,7 +83,8 @@
 
     .description {
       font-size: clamp(0.9rem, 2vw, 1.1rem);
-      color: #72605c; /* Warm brown-ish gray */
+      color: #72605c;
+      /* Warm brown-ish gray */
       margin-bottom: 2.5rem;
       max-width: 500px;
       line-height: 1.7;
@@ -135,7 +135,7 @@
         position: relative;
         z-index: 1;
         margin-top: -10%;
-        filter: drop-shadow(0 10px 20px rgba(0,0,0,0.1));
+        filter: drop-shadow(0 10px 20px rgba(0, 0, 0, 0.1));
       }
     }
   }
@@ -150,7 +150,8 @@
     display: flex;
     align-items: center;
     gap: 15px;
-    box-shadow: 0 20px 45px rgba(92, 25, 15, 0.1); /* Branded shadow */
+    box-shadow: 0 20px 45px rgba(92, 25, 15, 0.1);
+    /* Branded shadow */
     z-index: 10;
     transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
     border: 1px solid rgba(161, 123, 53, 0.1);
@@ -203,13 +204,14 @@
 
       .card-header {
         margin-bottom: 12px;
-        
+
         .card-title {
           font-weight: 800;
           display: block;
           color: var(--primary);
           font-size: 1rem;
         }
+
         .card-subtitle {
           font-size: 0.75rem;
           color: #888;
@@ -221,8 +223,13 @@
         height: 50px;
         overflow: visible;
 
-        path { stroke: var(--secondary); }
-        circle { fill: var(--secondary); }
+        path {
+          stroke: var(--secondary);
+        }
+
+        circle {
+          fill: var(--secondary);
+        }
       }
     }
   }
@@ -232,23 +239,51 @@
 
 // Animations
 @keyframes fadeInSlideUp {
-  from { opacity: 0; transform: translateY(30px); }
-  to { opacity: 1; transform: translateY(0); }
+  from {
+    opacity: 0;
+    transform: translateY(30px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
 }
 
 @keyframes float {
-  0%, 100% { transform: translateY(0); }
-  50% { transform: translateY(-20px); }
+
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+
+  50% {
+    transform: translateY(-20px);
+  }
 }
 
 @keyframes fadeInSlideLeft {
-  from { opacity: 0; transform: translateX(-40px); }
-  to { opacity: 1; transform: translateX(0); }
+  from {
+    opacity: 0;
+    transform: translateX(-40px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
 }
 
 @keyframes fadeInSlideRight {
-  from { opacity: 0; transform: translateX(40px); }
-  to { opacity: 1; transform: translateX(0); }
+  from {
+    opacity: 0;
+    transform: translateX(40px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
 }
 
 // Mobile Responsive Fixes
@@ -256,7 +291,7 @@
   .hero-section {
     padding: 40px 0;
     min-height: auto;
-    
+
     .row {
       flex-direction: column;
       text-align: center;
@@ -265,8 +300,15 @@
 
     .col-left {
       order: 1;
-      .description { margin-left: auto; margin-right: auto; }
-      .hero-buttons { justify-content: center; }
+
+      .description {
+        margin-left: auto;
+        margin-right: auto;
+      }
+
+      .hero-buttons {
+        justify-content: center;
+      }
     }
 
     .col-right {
@@ -280,8 +322,17 @@
       }
 
       .stat-card {
-        &.sales-card { left: 5%; bottom: 0; transform: scale(0.9); }
-        &.traffic-card { right: 5%; top: 0; transform: scale(0.9); }
+        &.sales-card {
+          left: 5%;
+          bottom: 0;
+          transform: scale(0.9);
+        }
+
+        &.traffic-card {
+          right: 5%;
+          top: 0;
+          transform: scale(0.9);
+        }
       }
     }
   }
@@ -289,20 +340,28 @@
   .floating-contact {
     bottom: 20px;
     right: 20px;
-    .chat-bubble { display: none; }
+
+    .chat-bubble {
+      display: none;
+    }
   }
 }
 
 @media (max-width: 480px) {
   .hero-section .col-left {
-    .sub-title { font-size: 1.8rem; }
-    .main-title { font-size: 2.2rem; }
+    .sub-title {
+      font-size: 1.8rem;
+    }
+
+    .main-title {
+      font-size: 2.2rem;
+    }
   }
 }
 
 // Portfolio Section Styling
 .portfolio-section {
-  padding: 100px 0;
+  // padding: 100px 0;
   background: var(--bg-soft);
   overflow: hidden;
   position: relative;
@@ -380,16 +439,13 @@
     align-items: center;
     justify-content: center;
     border: 1px solid rgba(255, 255, 255, 1);
-    
+
     transition: all 0.7s cubic-bezier(0.2, 1, 0.3, 1);
     z-index: calc(20 - abs(var(--offset, 0) * 5));
     opacity: calc(1.1 - abs(var(--offset, 0) * 0.15));
-    
-    transform: 
-      translateX(calc(var(--offset, 0) * 180px)) 
-      translateZ(calc(abs(var(--offset, 0)) * -150px)) 
-      rotateY(calc(var(--offset, 0) * -25deg)) 
-      scale(calc(1 - abs(var(--offset, 0)) * 0.1));
+
+    transform:
+      translateX(calc(var(--offset, 0) * 180px)) translateZ(calc(abs(var(--offset, 0)) * -150px)) rotateY(calc(var(--offset, 0) * -25deg)) scale(calc(1 - abs(var(--offset, 0)) * 0.1));
 
     .card-inner {
       width: 100%;
@@ -397,7 +453,7 @@
       position: relative;
       overflow: hidden;
       border-radius: inherit;
-      
+
       .card-image-full {
         width: 100%;
         height: 100%;
@@ -413,7 +469,7 @@
         left: 0;
         width: 100%;
         padding: 40px 20px 20px;
-        background: linear-gradient(to top, rgba(0,0,0,0.8), transparent);
+        background: linear-gradient(to top, rgba(0, 0, 0, 0.8), transparent);
         text-align: center;
         opacity: 0.8;
         transition: all 0.5s ease;
@@ -433,12 +489,13 @@
     &.active {
       box-shadow: 0 60px 140px rgba(0, 0, 0, 0.2);
       transform: scale(1.05);
-      
+
       .card-inner {
         .card-image-full {
           transform: scale(1.15);
           filter: brightness(1.1);
         }
+
         .card-overlay {
           opacity: 1;
           padding-bottom: 30px;
@@ -447,7 +504,7 @@
     }
 
     &:not(.active) {
-       filter: brightness(0.99) contrast(0.95);
+      filter: brightness(0.99) contrast(0.95);
     }
   }
 }
@@ -514,9 +571,17 @@
     perspective: 1000px;
 
     // Staggered layout effect
-    &:nth-child(3n+1) { transform: translateY(40px); }
-    &:nth-child(3n+2) { transform: translateY(0); }
-    &:nth-child(3n+3) { transform: translateY(80px); }
+    &:nth-child(3n+1) {
+      transform: translateY(40px);
+    }
+
+    &:nth-child(3n+2) {
+      transform: translateY(0);
+    }
+
+    &:nth-child(3n+3) {
+      transform: translateY(80px);
+    }
   }
 
   .service-card-inner {
@@ -533,7 +598,8 @@
     }
   }
 
-  .card-front, .card-back {
+  .card-front,
+  .card-back {
     position: absolute;
     width: 100%;
     height: 100%;
@@ -543,7 +609,7 @@
     flex-direction: column;
     align-items: center;
     justify-content: center;
-    box-shadow: 0 15px 45px rgba(0,0,0,0.06);
+    box-shadow: 0 15px 45px rgba(0, 0, 0, 0.06);
     overflow: hidden;
   }
 
@@ -573,7 +639,7 @@
       font-size: 35px;
       color: white;
       margin-bottom: 25px;
-      box-shadow: 0 10px 25px rgba(0,0,0,0.1);
+      box-shadow: 0 10px 25px rgba(0, 0, 0, 0.1);
       position: relative;
       z-index: 2;
     }
@@ -610,6 +676,7 @@
     .services-grid {
       grid-template-columns: repeat(2, 1fr);
     }
+
     .service-card-scene {
       transform: none !important;
     }
@@ -685,12 +752,35 @@
     align-items: center;
 
     // Manual Grid Positioning for S-Curve Flow
-    &.step-1 { grid-column: 1; grid-row: 1; }
-    &.step-2 { grid-column: 2; grid-row: 1; }
-    &.step-3 { grid-column: 3; grid-row: 1; }
-    &.step-4 { grid-column: 3; grid-row: 2; }
-    &.step-5 { grid-column: 2; grid-row: 2; }
-    &.step-6 { grid-column: 1; grid-row: 2; }
+    &.step-1 {
+      grid-column: 1;
+      grid-row: 1;
+    }
+
+    &.step-2 {
+      grid-column: 2;
+      grid-row: 1;
+    }
+
+    &.step-3 {
+      grid-column: 3;
+      grid-row: 1;
+    }
+
+    &.step-4 {
+      grid-column: 3;
+      grid-row: 2;
+    }
+
+    &.step-5 {
+      grid-column: 2;
+      grid-row: 2;
+    }
+
+    &.step-6 {
+      grid-column: 1;
+      grid-row: 2;
+    }
 
     .step-badge {
       width: 80px;
@@ -732,32 +822,58 @@
 // Mobile Responsive for Process
 @media (max-width: 992px) {
   .work-process-section {
-    .desktop-only { display: none; }
-    
+    .desktop-only {
+      display: none;
+    }
+
     .process-grid {
       grid-template-columns: 1fr;
       grid-template-rows: auto;
       gap: 60px;
-      
+
       .process-step {
         grid-column: 1 !important;
         grid-row: auto !important;
-        
+
         // Logical vertical order
-        &.step-1 { order: 1; }
-        &.step-2 { order: 2; }
-        &.step-3 { order: 3; }
-        &.step-4 { order: 4; }
-        &.step-5 { order: 5; }
-        &.step-6 { order: 6; }
+        &.step-1 {
+          order: 1;
+        }
+
+        &.step-2 {
+          order: 2;
+        }
+
+        &.step-3 {
+          order: 3;
+        }
+
+        &.step-4 {
+          order: 4;
+        }
+
+        &.step-5 {
+          order: 5;
+        }
+
+        &.step-6 {
+          order: 6;
+        }
       }
     }
   }
 }
 
 @keyframes fadeInSlideUp {
-  from { opacity: 0; transform: translateY(30px); }
-  to { opacity: 1; transform: translateY(0); }
+  from {
+    opacity: 0;
+    transform: translateY(30px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
 }
 
 // ── Testimonials — Infinite Marquee ──────────────────────
@@ -798,9 +914,13 @@
       color: var(--primary, #5c190f);
       margin-bottom: 14px;
 
-      .highlight { color: var(--secondary, #a17b35); }
+      .highlight {
+        color: var(--secondary, #a17b35);
+      }
 
-      @media (max-width: 768px) { font-size: 2rem; }
+      @media (max-width: 768px) {
+        font-size: 2rem;
+      }
     }
 
     .subtitle {
@@ -873,7 +993,9 @@
       box-shadow: 0 16px 40px rgba(92, 25, 15, 0.12);
       transform: translateY(-6px);
 
-      .quote-icon { color: rgba(161,123,53,0.12); }
+      .quote-icon {
+        color: rgba(161, 123, 53, 0.12);
+      }
     }
 
     .quote-icon {
@@ -951,9 +1073,12 @@
   }
 
   @keyframes marqueeScroll {
-    0%   { transform: translateX(0); }
-    100% { transform: translateX(-50%); }
+    0% {
+      transform: translateX(0);
+    }
+
+    100% {
+      transform: translateX(-50%);
+    }
   }
 }
-
-

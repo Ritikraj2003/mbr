@@ -1,0 +1,106 @@
+<div class="service-master" *ngIf="serviceData">
+  
+  <!-- Hero Section -->
+  <section class="hero-section">
+    <div class="hero-content">
+      <h1 class="hero-title">{{ serviceData.hero.title }}</h1>
+      <p class="hero-desc">{{ serviceData.hero.description }}</p>
+      <div class="hero-actions">
+        <a routerLink="/contact" class="btn btn-primary">Get In Touch <i class="las la-arrow-right"></i></a>
+        <a routerLink="/about" class="btn btn-outline">Learn More</a>
+      </div>
+    </div>
+    <div class="hero-visual">
+      <img [src]="serviceData.hero.image" alt="{{ serviceData.hero.title }} Illustration" class="floating-image" />
+    </div>
+  </section>
+
+  <!-- Consultation Section -->
+  <section class="consultation-section">
+    <div class="consult-content">
+      <h2 class="section-title">{{ serviceData.consultation.title }}</h2>
+      <p class="section-desc">{{ serviceData.consultation.description }}</p>
+      
+      <div class="benefits-grid">
+        <div class="benefit-card" *ngFor="let bullet of serviceData.consultation.bullets">
+          <div class="benefit-icon">
+            <i [class]="bullet.iconClass"></i>
+          </div>
+          <div class="benefit-text">
+            <h3>{{ bullet.title }}</h3>
+            <p *ngIf="bullet.subtitle">{{ bullet.subtitle }}</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="consult-form-wrapper">
+      <div class="consult-tagline">WE ARE HERE FOR YOU!</div>
+      <h3 class="form-title">Get A Free Consultation 👋</h3>
+      <form class="consult-form">
+        <div class="form-group">
+          <i class="las la-user"></i>
+          <input type="text" placeholder="Full Name" />
+        </div>
+        <div class="form-row">
+          <div class="form-group">
+            <i class="las la-phone"></i>
+            <input type="tel" placeholder="Contact Number" />
+          </div>
+          <div class="form-group">
+            <i class="las la-envelope"></i>
+            <input type="email" placeholder="Email Address" />
+          </div>
+        </div>
+        <div class="form-group">
+          <i class="las la-building"></i>
+          <input type="text" placeholder="Company Name" />
+        </div>
+        <button type="button" class="btn btn-submit">Grab A Free Consultation With Us</button>
+      </form>
+    </div>
+  </section>
+
+  <!-- Cycle Diagram Section -->
+  <section class="cycle-section">
+    <div class="cycle-content">
+      <h2 class="section-title" [innerHTML]="serviceData.cycleDiagram.title"></h2>
+      <p class="section-desc">{{ serviceData.cycleDiagram.description }}</p>
+    </div>
+    <div class="cycle-visual">
+      <img [src]="serviceData.cycleDiagram.image" class="cycle-image" alt="Cycle Diagram Image" />
+    </div>
+  </section>
+
+  <!-- Pills Section -->
+  <section class="pills-section">
+    <div class="pill-container">
+      <div class="pill-item" *ngFor="let pill of serviceData.pills">
+        <i class="las la-check-circle"></i> {{ pill }}
+      </div>
+    </div>
+  </section>
+
+  <!-- Roadmap Section -->
+  <section class="roadmap-section">
+    <h2 class="section-title text-center">{{ serviceData.roadmap.title }}</h2>
+    
+    <div class="roadmap-container">
+      <div class="roadmap-path">
+        <svg viewBox="0 0 1200 400" preserveAspectRatio="none">
+          <path d="M 100,50 Q 300,50 350,150 T 600,250 T 850,150 T 1100,250" fill="transparent" stroke="rgba(161, 123, 53, 0.3)" stroke-width="3" stroke-dasharray="10, 10" />
+        </svg>
+      </div>
+      
+      <div class="roadmap-steps">
+        <div class="step-card" *ngFor="let step of serviceData.roadmap.steps">
+          <div class="step-number-wrapper" [style.background]="step.gradient">
+            <span class="step-number">{{ step.number }}</span>
+          </div>
+          <h3 class="step-title">{{ step.title }}</h3>
+          <p class="step-desc">{{ step.description }}</p>
+        </div>
+      </div>
+    </div>
+  </section>
+</div>

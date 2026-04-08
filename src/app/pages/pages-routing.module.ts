@@ -4,6 +4,7 @@ import { PublicLayoutComponent } from './public-layout.component';
 import { HomeComponent } from './home/home.component';
 import { AboutComponent } from './about/about.component';
 import { ServicesComponent } from './services/services.component';
+import { MasterServicesComponent } from './master-services/master-services.component';
 import { ContactComponent } from './contact/contact.component';
 import { EventsComponent } from './events/events.component';
 
@@ -15,6 +16,7 @@ const routes: Routes = [
       { path: 'home', component: HomeComponent },
       { path: 'about', component: AboutComponent },
       { path: 'services', component: ServicesComponent },
+      { path: 'services/:id', component: MasterServicesComponent },
       { path: 'contact', component: ContactComponent },
       { path: 'events', component: EventsComponent },
       { path: '', redirectTo: 'home', pathMatch: 'full' }
