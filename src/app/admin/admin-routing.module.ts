@@ -5,6 +5,9 @@ import { AdminLayoutComponent } from './layout/admin-layout.component';
 import { DashboardComponent } from './dashboard/dashboard.component';
 import { authGuard } from '../core/guards/auth.guard';
 
+import { ContactForm } from './contact-form/contact-form';
+import { FeedbackManagementComponent } from './feedback-management/feedback-management.component';
+
 const routes: Routes = [
   { path: 'login', component: LoginComponent },
   {
@@ -13,6 +16,8 @@ const routes: Routes = [
     canActivate: [authGuard],
     children: [
       { path: 'dashboard', component: DashboardComponent },
+      { path: 'contact-requests', component: ContactForm },
+      { path: 'feedback', component: FeedbackManagementComponent },
       { path: '', redirectTo: 'dashboard', pathMatch: 'full' }
     ]
   }

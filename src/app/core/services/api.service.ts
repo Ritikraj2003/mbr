@@ -1,5 +1,5 @@
 import { Injectable } from '@angular/core';
-import { HttpClient, HttpParams } from '@angular/common/http';
+import { HttpClient } from '@angular/common/http';
 import { Observable } from 'rxjs';
 import { environment } from '../../../environments/environment';
 
@@ -7,23 +7,60 @@ import { environment } from '../../../environments/environment';
   providedIn: 'root'
 })
 export class ApiService {
-  private apiUrl = environment.apiUrl || 'https://api.example.com';
+  private apiUrl = environment.apiUrl || 'http://localhost:8080/api';
 
   constructor(private http: HttpClient) {}
 
-  get<T>(path: string, params: HttpParams = new HttpParams()): Observable<T> {
-    return this.http.get<T>(`${this.apiUrl}${path}`, { params });
+  getContacts(): Observable<any> {
+    return this.http.get<any>(`${this.apiUrl}/contact/getall`);
   }
 
-  post<T>(path: string, body: any = {}): Observable<T> {
-    return this.http.post<T>(`${this.apiUrl}${path}`, body);
+  createContact(data: any): Observable<any> {
+    return this.http.post<any>(`${this.apiUrl}/contact/create`, data);
   }
 
-  put<T>(path: string, body: any = {}): Observable<T> {
-    return this.http.put<T>(`${this.apiUrl}${path}`, body);
+  deleteContact(id: number): Observable<any> {
+    return this.http.delete<any>(`${this.apiUrl}/contact/delete/${id}`);
   }
 
-  delete<T>(path: string): Observable<T> {
-    return this.http.delete<T>(`${this.apiUrl}${path}`);
+  // Feedback Endpoints
+  getFeedbackStatus(token: string): Observable<any> {
+    return this.http.get<any>(`${this.apiUrl}/feedback/status/${token}`);
+  }
+
+  submitFeedback(token: string, formData: FormData): Observable<any> {
+    return this.http.put<any>(`${this.apiUrl}/feedback/submit/${token}`, formData);
+  }
+
+  getAllFeedback(): Observable<any> {
+    return this.http.get<any>(`${this.apiUrl}/feedback/all`);
+  }
+
+  sendFeedbackRequest(data: any): Observable<any> {
+    return this.http.post<any>(`${this.apiUrl}/feedback/send`, data);
+  }
+
+  updateFeedbackActiveStatus(id: number, isActive: boolean): Observable<any> {
+    return this.http.patch<any>(`${this.apiUrl}/feedback/status/${id}`, { isActive });
+  }
+
+  getActiveFeedbacks(): Observable<any> {
+    return this.http.get<any>(`${this.apiUrl}/feedback/active`);
+  }
+
+  getImageUrl(filename: string): string {
+    if (!filename) return '';
+    // If it already starts with http, return it as is
+    if (filename.startsWith('http')) return filename;
+    
+    // Ensure we have a clean base URL (strip trailing /api)
+    const baseUrl = this.apiUrl.endsWith('/api') ? this.apiUrl.slice(0, -4) : this.apiUrl;
+    
+    // If filename already starts with 'uploads/', don't add it again
+    if (filename.startsWith('uploads/')) {
+      return `${baseUrl}/${filename}`;
+    }
+    
+    return `${baseUrl}/uploads/${filename}`;
   }
 }

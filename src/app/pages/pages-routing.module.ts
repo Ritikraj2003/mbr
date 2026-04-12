@@ -7,6 +7,7 @@ import { ServicesComponent } from './services/services.component';
 import { MasterServicesComponent } from './master-services/master-services.component';
 import { ContactComponent } from './contact/contact.component';
 import { EventsComponent } from './events/events.component';
+import { FeedbackComponent } from './feedback/feedback.component';
 
 const routes: Routes = [
   {
@@ -21,7 +22,8 @@ const routes: Routes = [
       { path: 'events', component: EventsComponent },
       { path: '', redirectTo: 'home', pathMatch: 'full' }
     ]
-  }
+  },
+  { path: 'feedback/:token', component: FeedbackComponent }
 ];
 
 @NgModule({

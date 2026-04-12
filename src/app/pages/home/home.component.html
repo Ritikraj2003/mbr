@@ -9,7 +9,8 @@
             <span class="rotating-text" *ngIf="showService()">{{ currentService() }}</span>
           </h1>
           <p class="description">
-            We've designed our entire process and products around providing everything a small businesses needs when they're starting out – ensuring that working with us is always a quick, easy and hassle-free experience.
+            We've designed our entire process and products around providing everything a small businesses needs when
+            they're starting out – ensuring that working with us is always a quick, easy and hassle-free experience.
           </p>
           <div class="hero-buttons">
             <button class="btn btn-gradient">Schedule a Call »</button>
@@ -23,11 +24,11 @@
         <div class="image-wrapper">
           <div class="circle-bg"></div>
           <img src="assets/images/hero-woman.png" alt="Software Development" class="hero-img">
-          
+
           <!-- Floating Cards -->
           <div class="stat-card sales-card">
             <div class="stat-icon">
-               <span class="icon-box">📊</span>
+              <span class="icon-box">📊</span>
             </div>
             <div class="stat-content">
               <span class="stat-label">Sale Increases</span>
@@ -36,16 +37,16 @@
           </div>
 
           <div class="stat-card traffic-card shadow-sm">
-             <div class="card-header">
-                <span class="card-title">New Traffic</span>
-                <span class="card-subtitle">This Month</span>
-             </div>
-             <div class="chart-container">
-                <svg viewBox="0 0 100 40" class="mini-chart">
-                  <path d="M0 35 Q 25 35, 40 20 T 80 15 T 100 5" fill="none" stroke="#2575fc" stroke-width="2"/>
-                  <circle cx="100" cy="5" r="3" fill="#2575fc"/>
-                </svg>
-             </div>
+            <div class="card-header">
+              <span class="card-title">New Traffic</span>
+              <span class="card-subtitle">This Month</span>
+            </div>
+            <div class="chart-container">
+              <svg viewBox="0 0 100 40" class="mini-chart">
+                <path d="M0 35 Q 25 35, 40 20 T 80 15 T 100 5" fill="none" stroke="#2575fc" stroke-width="2" />
+                <circle cx="100" cy="5" r="3" fill="#2575fc" />
+              </svg>
+            </div>
           </div>
         </div>
       </div>
@@ -63,20 +64,13 @@
       <div class="trust-accent-line"></div>
     </div>
 
-    <div class="carousel-scene" 
-         (mousedown)="onDragStart($event)" 
-         (mousemove)="onDragMove($event)" 
-         (mouseup)="onDragEnd()" 
-         (mouseleave)="onDragEnd()"
-         (touchstart)="onDragStart($event)" 
-         (touchmove)="onDragMove($event)" 
-         (touchend)="onDragEnd()">
+    <div class="carousel-scene" (mousedown)="onDragStart($event)" (mousemove)="onDragMove($event)"
+      (mouseup)="onDragEnd()" (mouseleave)="onDragEnd()" (touchstart)="onDragStart($event)"
+      (touchmove)="onDragMove($event)" (touchend)="onDragEnd()">
       <div class="carousel-container">
-        <div class="carousel-card" *ngFor="let project of projects; let i = index" 
-             [style.--index]="i" [style.--total]="projects.length"
-             [style.--offset]="getOffset(i)"
-             [style.--brand-color]="project.color"
-             [class.active]="i === activeIndex">
+        <div class="carousel-card" *ngFor="let project of projects; let i = index" [style.--index]="i"
+          [style.--total]="projects.length" [style.--offset]="getOffset(i)" [style.--brand-color]="project.color"
+          [class.active]="i === activeIndex">
           <div class="card-inner">
             <img [src]="project.image" [alt]="project.name" class="card-image-full" draggable="false">
             <div class="card-overlay">
@@ -97,7 +91,7 @@
       <span class="overline">OUR SERVICES</span>
       <h2 class="main-title">We Can <span class="highlight">Offer</span> You The Best</h2>
     </div>
-    
+
     <div class="services-grid">
       <div *ngFor="let s of services" class="service-card-scene">
         <div class="service-card-inner">
@@ -147,45 +141,59 @@
 
 <!-- ── Testimonials ────────────────────────────────── -->
 <section class="testimonials-section">
-  <div class="section-header container">
-    <span class="section-badge">What Our Clients Say</span>
-    <h2 class="main-title">Real Results. <span class="highlight">Real Reviews.</span></h2>
-    <p class="subtitle">Trusted by startups, enterprises, and everything in between.</p>
-  </div>
+  <div class="container">
+    <div class="section-header">
+      <span class="section-badge">What Our Clients Say</span>
+      <h2 class="main-title">What our <span class="highlight">clients say</span></h2>
+      <p class="subtitle">Trusted by startups, enterprises, and everything in between.</p>
+    </div>
 
-  <!-- Infinite marquee track -->
-  <div class="marquee-wrapper">
-    <div class="marquee-track">
-      <!-- First set -->
-      <div class="testimonial-card" *ngFor="let t of testimonials">
+    <!-- Active Testimonial Card -->
+    <div class="testimonial-slider-container" *ngIf="testimonials.length > 0">
+      <div class="testimonial-premium-card">
         <div class="quote-icon">"</div>
-        <div class="star-row">
-          <span class="star" *ngFor="let s of [1,2,3,4,5]">★</span>
+        <div class="card-left">
+          <div class="avatar-large">
+            <img *ngIf="testimonials[activeTestimonialIndex].image"
+              [src]="apiService.getImageUrl(testimonials[activeTestimonialIndex].image)"
+              [alt]="testimonials[activeTestimonialIndex].customerName"
+              (error)="handleImageError($event)">
+            <img *ngIf="!testimonials[activeTestimonialIndex].image"
+              src="assets/images/hero-woman.png"
+              [alt]="testimonials[activeTestimonialIndex].customerName">
+          </div>
         </div>
-        <p class="feedback-text">{{ t.feedback }}</p>
-        <div class="client-info">
-          <div class="client-avatar">{{ t.avatar }}</div>
-          <div class="client-meta">
-            <strong>{{ t.name }}</strong>
-            <span>{{ t.role }}, {{ t.company }}</span>
+        <div class="card-right">
+          <div class="testimonial-stars">
+            <div *ngFor="let s of [1,2,3,4,5]" class="star-container">
+              <span class="star half-left" [class.filled]="s - 0.5 <= testimonials[activeTestimonialIndex].rating">★</span>
+              <span class="star half-right" [class.filled]="s <= testimonials[activeTestimonialIndex].rating">★</span>
+            </div>
+          </div>
+          <p class="feedback-quote">
+            {{ testimonials[activeTestimonialIndex].description }}
+          </p>
+          <div class="attribution">
+            <span class="dash">—</span>
+            <span class="client-name">{{ testimonials[activeTestimonialIndex].customerName }}</span>
+            <span class="project-tagline" *ngIf="testimonials[activeTestimonialIndex].projectName">
+              , {{ testimonials[activeTestimonialIndex].projectName }}
+            </span>
           </div>
         </div>
       </div>
-      <!-- Duplicate set for seamless loop -->
-      <div class="testimonial-card" *ngFor="let t of testimonials">
-        <div class="quote-icon">"</div>
-        <div class="star-row">
-          <span class="star" *ngFor="let s of [1,2,3,4,5]">★</span>
-        </div>
-        <p class="feedback-text">{{ t.feedback }}</p>
-        <div class="client-info">
-          <div class="client-avatar">{{ t.avatar }}</div>
-          <div class="client-meta">
-            <strong>{{ t.name }}</strong>
-            <span>{{ t.role }}, {{ t.company }}</span>
-          </div>
-        </div>
+
+      <!-- Navigation Dots -->
+      <div class="slider-dots">
+        <button *ngFor="let t of testimonials; let i = index" class="dot" [class.active]="i === activeTestimonialIndex"
+          (click)="setTestimonial(i)">
+        </button>
       </div>
+    </div>
+
+    <!-- Fallback if no testimonials -->
+    <div class="no-testimonials" *ngIf="testimonials.length === 0">
+      <p>Loading the latest reviews...</p>
     </div>
   </div>
 </section>

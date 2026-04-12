@@ -1,0 +1,120 @@
+<div class="feedback-page">
+  <div class="container">
+    
+    <!-- Loader State -->
+    <div class="loader-container" *ngIf="isLoading">
+      <div class="main-loader"></div>
+      <p>Validating your secure link...</p>
+    </div>
+
+    <ng-container *ngIf="!isLoading">
+      <!-- Invalid / 404 State -->
+      <div class="error-card" *ngIf="isInvalidToken">
+        <div class="error-icon">!</div>
+        <h2>Invalid Link</h2>
+        <p>This feedback link is either invalid, has expired, or the project was not found. Please contact our support if you believe this is an error.</p>
+        <button class="back-btn" routerLink="/home">Go to Homepage</button>
+      </div>
+
+      <!-- Header Area (Only if not success and not invalid) -->
+      <header class="page-header" *ngIf="!isSuccess && !isInvalidToken">
+        <div class="logo-box">
+          <span class="brand">MBR</span>
+          <span class="dot"></span>
+        </div>
+        <h1>Work Experience <span class="gold-text">Feedback</span></h1>
+        <p>Your insight helps us maintain the executive standards of digital excellence.</p>
+      </header>
+
+      <!-- Main Form Card (Only if not success and not invalid) -->
+      <div class="form-card" *ngIf="!isSuccess && !isInvalidToken">
+        <form [formGroup]="feedbackForm" (ngSubmit)="onSubmit()">
+          <!-- Customer Name -->
+          <div class="form-group">
+            <label for="name">Customer Name</label>
+            <input type="text" id="name" formControlName="customerName" placeholder="Enter your name"
+              [class.error]="feedbackForm.get('customerName')?.touched && feedbackForm.get('customerName')?.invalid">
+            <div class="error-msg"
+              *ngIf="feedbackForm.get('customerName')?.touched && feedbackForm.get('customerName')?.invalid">
+              Please provide your name.
+            </div>
+          </div>
+
+          <!-- Star Rating -->
+          <div class="form-group">
+            <label>Overall Experience</label>
+            <div class="star-rating">
+              <div *ngFor="let s of [1,2,3,4,5]" class="star-container">
+                <span class="star half-left" 
+                      [class.filled]="s - 0.5 <= rating" 
+                      [class.hovered]="s - 0.5 <= hoverRating"
+                      (click)="setRating(s - 0.5)" 
+                      (mouseenter)="hoverRating = s - 0.5"
+                      (mouseleave)="hoverRating = 0">★</span>
+                <span class="star half-right" 
+                      [class.filled]="s <= rating" 
+                      [class.hovered]="s <= hoverRating"
+                      (click)="setRating(s)" 
+                      (mouseenter)="hoverRating = s"
+                      (mouseleave)="hoverRating = 0">★</span>
+              </div>
+            </div>
+            <div class="rating-label" *ngIf="rating > 0">
+              {{ getRatingLabel(rating) }}
+            </div>
+            <input type="hidden" formControlName="rating">
+            <div class="error-msg" *ngIf="feedbackForm.get('rating')?.touched && feedbackForm.get('rating')?.invalid">
+              Please select a rating.
+            </div>
+          </div>
+
+          <!-- Description -->
+          <div class="form-group">
+            <label for="desc">Detailed Feedback</label>
+            <textarea id="desc" formControlName="description" rows="5"
+              placeholder="Tell us about your experience working with MBR..."
+              [class.error]="feedbackForm.get('description')?.touched && feedbackForm.get('description')?.invalid"></textarea>
+            <div class="error-msg"
+              *ngIf="feedbackForm.get('description')?.touched && feedbackForm.get('description')?.invalid">
+              Feedback should be at least 10 characters long.
+            </div>
+          </div>
+
+          <!-- Image Upload -->
+          <div class="form-group">
+            <label>Project / Profile image (Optional)</label>
+            <div class="upload-zone" (click)="fileInput.click()">
+              <div class="upload-placeholder" *ngIf="!imagePreview">
+                <span class="upload-icon">📁</span>
+                <p>Click to upload or drag an image</p>
+              </div>
+              <img [src]="imagePreview" *ngIf="imagePreview" alt="Preview" class="preview-img">
+              <input #fileInput type="file" (change)="onFileSelected($event)" accept="image/*" hidden>
+            </div>
+            <div class="upload-actions" *ngIf="imagePreview">
+              <button type="button" class="btn-remove" (click)="imagePreview = null; selectedFile = null">Remove
+                Image</button>
+            </div>
+          </div>
+
+          <!-- Submit Button -->
+          <div class="form-footer">
+            <button type="submit" class="submit-btn" [disabled]="feedbackForm.invalid || isSubmitting">
+              <span *ngIf="!isSubmitting">Submit Feedback</span>
+              <span *ngIf="isSubmitting" class="loader"></span>
+            </button>
+          </div>
+        </form>
+      </div>
+
+      <!-- Success Message (Only if success and not invalid) -->
+      <div class="success-card" *ngIf="isSuccess && !isInvalidToken">
+        <div class="check-icon">✓</div>
+        <h2>Thank You!</h2>
+        <p>Your feedback has been received. We value your partnership and look forward to building more great experiences together.</p>
+        <button class="back-btn" routerLink="/home">Back to Website</button>
+      </div>
+    </ng-container>
+
+  </div>
+</div>

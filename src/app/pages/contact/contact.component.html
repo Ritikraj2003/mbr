@@ -107,8 +107,8 @@
               </div>
             </div>
 
-            <button type="submit" [disabled]="contactForm.invalid" class="btn-submit">
-              Submit
+            <button type="submit" [disabled]="contactForm.invalid || isSubmitting" class="btn-submit">
+              {{ isSubmitting ? 'Submitting...' : 'Submit' }}
             </button>
 
             <div *ngIf="submitted" class="success-message">

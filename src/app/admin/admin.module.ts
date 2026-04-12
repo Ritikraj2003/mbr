@@ -7,18 +7,11 @@ import { SharedModule } from '../shared/shared.module';
 import { LoginComponent } from './login/login.component';
 import { AdminLayoutComponent } from './layout/admin-layout.component';
 import { DashboardComponent } from './dashboard/dashboard.component';
+import { ContactForm } from './contact-form/contact-form';
+import { FeedbackManagementComponent } from './feedback-management/feedback-management.component';
 
 @NgModule({
-  declarations: [
-    LoginComponent,
-    AdminLayoutComponent,
-    DashboardComponent
-  ],
-  imports: [
-    CommonModule,
-    AdminRoutingModule,
-    ReactiveFormsModule,
-    SharedModule
-  ]
+  declarations: [LoginComponent, AdminLayoutComponent, DashboardComponent, ContactForm, FeedbackManagementComponent],
+  imports: [CommonModule, AdminRoutingModule, ReactiveFormsModule, SharedModule],
 })
-export class AdminModule { }
+export class AdminModule {}

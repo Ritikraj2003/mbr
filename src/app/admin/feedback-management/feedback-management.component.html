@@ -1,0 +1,130 @@
+<div class="admin-feedback-container">
+  <!-- Header -->
+  <header class="admin-header">
+    <div class="header-content">
+      <h1>Feedback <span class="highlight">Management</span></h1>
+      <p>Monitor customer reviews and request new project feedback invitations.</p>
+    </div>
+    <button class="btn-primary" (click)="showRequestForm = !showRequestForm">
+      {{ showRequestForm ? 'Close Form' : 'New Feedback Request' }}
+    </button>
+  </header>
+
+  <!-- Request Form Card -->
+  <div class="request-card" *ngIf="showRequestForm">
+    <div class="card-header">
+      <h3>Create Feedback Request</h3>
+    </div>
+    <form [formGroup]="requestForm" (ngSubmit)="sendRequest()">
+      <div class="form-grid">
+        <div class="form-group">
+          <label>Customer Name</label>
+          <input type="text" formControlName="customerName" placeholder="e.g. John Doe">
+        </div>
+        <div class="form-group">
+          <label>Email Address</label>
+          <input type="email" formControlName="email" placeholder="customer@example.com">
+        </div>
+        <div class="form-group">
+          <label>Project Name</label>
+          <input type="text" formControlName="projectName" placeholder="e.g. Website Redesign">
+        </div>
+      </div>
+      <div class="form-actions">
+        <button type="submit" class="btn-submit" [disabled]="requestForm.invalid || isSending">
+          {{ isSending ? 'Sending Invitation...' : 'Send Request Email' }}
+        </button>
+      </div>
+    </form>
+  </div>
+
+  <!-- Feedback List -->
+  <div class="list-card">
+    <div class="card-header">
+      <h3>All Feedback Records</h3>
+      <button class="btn-refresh" (click)="fetchFeedbacks()">Refresh</button>
+    </div>
+
+    <div class="table-responsive">
+      <table class="admin-table">
+        <thead>
+          <tr>
+            <th>Date</th>
+            <th>Client</th>
+            <th>Project</th>
+            <th>Rating</th>
+            <th>Status</th>
+            <th>Public</th>
+            <th>Action</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr *ngIf="isLoading">
+            <td colspan="6" class="text-center">Loading feedback...</td>
+          </tr>
+          <tr *ngIf="!isLoading && feedbacks.length === 0">
+            <td colspan="6" class="text-center">No feedback records found.</td>
+          </tr>
+          
+          <ng-container *ngFor="let f of feedbacks">
+            <tr [class.active-row]="selectedFeedback === f">
+              <td>{{ (f.submittedAt || f.createdAt) | date:'MMM d, y' }}</td>
+              <td>
+                <div class="client-cell">
+                  <strong>{{ f.customerName }}</strong>
+                  <span>{{ f.email }}</span>
+                </div>
+              </td>
+              <td>{{ f.projectName }}</td>
+              <td>
+                <div class="rating-stars" *ngIf="f.isSubmitted">
+                  <span class="star" *ngFor="let s of getStarArray(f.rating)">★</span>
+                  <span class="rating-num">({{ f.rating }})</span>
+                </div>
+                <span class="pending-text" *ngIf="!f.isSubmitted">-</span>
+              </td>
+              <td>
+                <span class="badge" [class.badge-success]="f.isSubmitted" [class.badge-warning]="!f.isSubmitted">
+                  {{ f.isSubmitted ? 'Submitted' : 'Pending' }}
+                </span>
+              </td>
+              <td>
+                <label class="switch" [class.disabled]="!f.isSubmitted">
+                  <input type="checkbox" 
+                         [checked]="f.isActive" 
+                         [disabled]="!f.isSubmitted"
+                         (change)="toggleActiveStatus(f)">
+                  <span class="slider round"></span>
+                </label>
+              </td>
+              <td>
+                <button class="btn-view" *ngIf="f.isSubmitted" (click)="viewDetails(f)">
+                  {{ selectedFeedback === f ? 'Hide' : 'View' }}
+                </button>
+              </td>
+            </tr>
+
+            <!-- Expandable Details -->
+            <tr *ngIf="selectedFeedback === f" class="detail-row">
+              <td colspan="6">
+                <div class="detail-container">
+                  <div class="detail-grid">
+                    <div class="detail-content">
+                      <label>Feedback Description</label>
+                      <p>{{ f.description }}</p>
+                    </div>
+                    <div class="detail-media" *ngIf="f.image">
+                      <label>Reference Image</label>
+                      <img [src]="getImageUrl(f.image)" alt="Feedback image">
+                      <a [href]="getImageUrl(f.image)" target="_blank" class="link-full">View Full Size</a>
+                    </div>
+                  </div>
+                </div>
+              </td>
+            </tr>
+          </ng-container>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</div>

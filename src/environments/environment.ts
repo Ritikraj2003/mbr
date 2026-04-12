@@ -1,4 +1,4 @@
 export const environment = {
   production: false,
-  apiUrl: 'https://api-dev.companyname.com'
+  apiUrl: 'https://olivedrab-raven-689824.hostingersite.com/api'
 };

@@ -1,4 +1,5 @@
 import { Component, OnInit, signal, OnDestroy } from '@angular/core';
+import { ApiService } from '../../core/services/api.service';
 
 @Component({
   selector: 'app-home',
@@ -123,56 +124,9 @@ export class HomeComponent implements OnInit, OnDestroy {
     }
   ];
 
-  protected testimonials = [
-    {
-      name: 'Rohan Mehta',
-      company: 'TechVenture India',
-      role: 'Founder & CEO',
-      rating: 5,
-      feedback: 'MBR completely transformed our online presence. In just 3 months, our leads tripled and our brand became recognizable in our niche. Absolutely exceptional work!',
-      avatar: 'RM'
-    },
-    {
-      name: 'Priya Sharma',
-      company: 'Bloom Wellness',
-      role: 'Marketing Director',
-      rating: 5,
-      feedback: 'The team at MBR understands both creativity and data. Our Instagram grew by 400% and our paid ad campaigns now consistently deliver 5x ROAS. Highly recommend!',
-      avatar: 'PS'
-    },
-    {
-      name: 'Arjun Nair',
-      company: 'Nair Real Estate',
-      role: 'Managing Director',
-      rating: 5,
-      feedback: 'We were struggling with digital visibility. MBR built a complete strategy that brought us Page 1 Google rankings and quality real estate leads within months.',
-      avatar: 'AN'
-    },
-    {
-      name: 'Saniya Kapoor',
-      company: 'FashionFirst',
-      role: 'Brand Head',
-      rating: 5,
-      feedback: 'Working with MBR has been a game-changer for our e-commerce brand. Their creative content and ad strategies helped us scale from ₹2L to ₹12L monthly revenue.',
-      avatar: 'SK'
-    },
-    {
-      name: 'Vikram Singh',
-      company: 'EduReach',
-      role: 'Co-Founder',
-      rating: 5,
-      feedback: 'The MBR team is professional, responsive, and deeply skilled. They understood our education platform and crafted a growth strategy that actually delivered results.',
-      avatar: 'VS'
-    },
-    {
-      name: 'Neha Gupta',
-      company: 'UrbanEats',
-      role: 'Growth Manager',
-      rating: 5,
-      feedback: 'From branding to paid media to SEO — MBR handles it all under one roof. Our app downloads increased 3x and our CAC dropped by 40%. Worth every penny!',
-      avatar: 'NG'
-    },
-  ];
+  protected testimonials: any[] = [];
+
+  constructor(public apiService: ApiService) {}
 
 
   private servicesArr = [
@@ -189,6 +143,10 @@ export class HomeComponent implements OnInit, OnDestroy {
   private serviceIndex = 0;
   private serviceIntervalId: any;
 
+  // Testimonial Slider State
+  protected activeTestimonialIndex = 0;
+  private testimonialIntervalId: any;
+
   // Carousel Interaction State (Back to Rotation for Deep Curve)
   protected currentRotation = 0; // Degrees
   protected activeIndex = 0;
@@ -200,11 +158,46 @@ export class HomeComponent implements OnInit, OnDestroy {
   ngOnInit() {
     this.startHeaderRotation();
     this.startCarouselRotation();
+    this.fetchTestimonials();
+  }
+
+  fetchTestimonials() {
+    this.apiService.getActiveFeedbacks().subscribe({
+      next: (res: any) => {
+        if (res.success && res.data) {
+          this.testimonials = res.data;
+          if (this.testimonials.length > 0) {
+            this.startTestimonialRotation();
+          }
+        }
+      },
+      error: (err: any) => {
+        console.error('Error fetching testimonials', err);
+      }
+    });
   }
 
   ngOnDestroy() {
     if (this.serviceIntervalId) clearInterval(this.serviceIntervalId);
     if (this.carouselIntervalId) clearInterval(this.carouselIntervalId);
+    if (this.testimonialIntervalId) clearInterval(this.testimonialIntervalId);
+  }
+
+  private startTestimonialRotation() {
+    this.testimonialIntervalId = setInterval(() => {
+      if (this.testimonials.length > 0) {
+        this.activeTestimonialIndex = (this.activeTestimonialIndex + 1) % this.testimonials.length;
+      }
+    }, 5000);
+  }
+
+  protected setTestimonial(index: number) {
+    this.activeTestimonialIndex = index;
+    // Reset interval when user manually clicks
+    if (this.testimonialIntervalId) {
+      clearInterval(this.testimonialIntervalId);
+      this.startTestimonialRotation();
+    }
   }
 
   private startHeaderRotation() {
@@ -262,5 +255,9 @@ export class HomeComponent implements OnInit, OnDestroy {
         this.updateActiveIndex();
       }
     }, 1000);
+  }
+
+  protected handleImageError(event: any) {
+    event.target.src = 'assets/images/hero-woman.png';
   }
 }

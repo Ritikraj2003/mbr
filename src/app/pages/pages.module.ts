@@ -12,6 +12,7 @@ import { ContactComponent } from './contact/contact.component';
 import { EventsComponent } from './events/events.component';
 import { PublicLayoutComponent } from './public-layout.component';
 import { MasterServicesComponent } from './master-services/master-services.component';
+import { FeedbackComponent } from './feedback/feedback.component';
 
 @NgModule({
   declarations: [
@@ -22,6 +23,7 @@ import { MasterServicesComponent } from './master-services/master-services.compo
     EventsComponent,
     PublicLayoutComponent,
     MasterServicesComponent,
+    FeedbackComponent,
   ],
   imports: [CommonModule, PagesRoutingModule, SharedModule, ReactiveFormsModule],
 })
