@@ -126,14 +126,65 @@
     margin-top: 10px;
     border-radius: 8px;
     overflow: hidden;
-    height: 180px;
+    height: 450px;
+    position: relative;
 
     @media (max-width: 600px) {
       grid-column: span 1;
+      height: 350px;
     }
 
     iframe {
       filter: grayscale(0.2) contrast(1.1); // Professional map look
+    }
+
+    .map-custom-label {
+      position: absolute;
+      bottom: 20px;
+      left: 50%;
+      transform: translateX(-50%);
+      background: white;
+      border-radius: 12px;
+      padding: 15px 20px;
+      display: flex;
+      align-items: center;
+      gap: 15px;
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.15);
+      width: 90%;
+      max-width: 450px;
+      z-index: 2;
+
+      .label-icon {
+        background: #064E3B;
+        width: 48px;
+        height: 48px;
+        border-radius: 12px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        flex-shrink: 0;
+
+        svg {
+          width: 24px;
+          height: 24px;
+        }
+      }
+
+      .label-info {
+        h5 {
+          margin: 0 0 5px;
+          color: #064E3B;
+          font-weight: 700;
+          font-size: 1.1rem;
+        }
+        
+        p {
+          margin: 0;
+          color: #555;
+          font-size: 0.9rem;
+          line-height: 1.4;
+        }
+      }
     }
   }
 }

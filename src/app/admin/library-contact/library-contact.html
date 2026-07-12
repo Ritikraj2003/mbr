@@ -1,0 +1,89 @@
+<div class="dashboard-container">
+  <h2 class="title">Library Contacts</h2>
+  
+  <div class="recent-leads shadow-sm">
+    <div *ngIf="isLoading" class="loading-state" style="padding: 20px; text-align: center;">Loading library contacts...</div>
+    
+    <table class="data-table" *ngIf="!isLoading && contacts.length > 0">
+      <thead>
+        <tr>
+          <th>Id</th>
+          <th>Library Name</th>
+          <th>Owner Name</th>
+          <th>Mobile</th>
+          <th>City</th>
+          <th>Total Seats</th>
+          <th>Plan</th>
+          <th>Actions</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr *ngFor="let contact of contacts">
+          <td>{{ contact.id }}</td>
+          <td>{{ contact.libraryName }}</td>
+          <td>{{ contact.ownerName }}</td>
+          <td>{{ contact.mobileNumber }}</td>
+          <td>{{ contact.city || '-' }}</td>
+          <td>{{ contact.totalStudents || '-' }}</td>
+          <td>{{ contact.selectedPlan || '-' }}</td>
+          <td>
+            <button class="btn btn-outline" style="padding: 0.3rem 0.8rem; font-size: 0.85rem; margin-right: 5px;" (click)="viewContact(contact)">View</button>
+            <button class="btn btn-outline" style="padding: 0.3rem 0.8rem; font-size: 0.85rem; color: #dc3545; border-color: #dc3545;" (click)="deleteContact(contact.id)">Delete</button>
+          </td>
+        </tr>
+      </tbody>
+    </table>
+    
+    <div *ngIf="!isLoading && contacts.length === 0" class="no-data" style="padding: 20px; text-align: center;">
+      <p>No library contacts found.</p>
+    </div>
+  </div>
+
+  <ng-template #viewContactModal let-modal>
+    <div class="modal-header">
+      <h4 class="modal-title" id="modal-basic-title">Library Contact Details</h4>
+      <button type="button" class="btn-close" aria-label="Close" (click)="modal.dismiss('Cross click')"></button>
+    </div>
+    <div class="modal-body" *ngIf="selectedContact">
+      <div class="detail-row">
+        <strong>Library Name:</strong>
+        <span>{{ selectedContact.libraryName }}</span>
+      </div>
+      <div class="detail-row">
+        <strong>Owner Name:</strong>
+        <span>{{ selectedContact.ownerName }}</span>
+      </div>
+      <div class="detail-row">
+        <strong>Mobile Number:</strong>
+        <span>{{ selectedContact.mobileNumber }}</span>
+      </div>
+      <div class="detail-row">
+        <strong>Email Address:</strong>
+        <span>{{ selectedContact.emailAddress || 'Not Provided' }}</span>
+      </div>
+      <div class="detail-row">
+        <strong>City:</strong>
+        <span>{{ selectedContact.city || 'Not Provided' }}</span>
+      </div>
+      <div class="detail-row">
+        <strong>Total Seats:</strong>
+        <span>{{ selectedContact.totalStudents || 'Not Provided' }}</span>
+      </div>
+      <div class="detail-row">
+        <strong>Selected Plan:</strong>
+        <span>{{ selectedContact.selectedPlan || 'Not Provided' }}</span>
+      </div>
+      <div class="detail-row">
+        <strong>Date:</strong>
+        <span>{{ selectedContact.createdAt | date:'medium' }}</span>
+      </div>
+      <div class="detail-row">
+        <strong>Message:</strong>
+        <div class="message-box">{{ selectedContact.message || 'No message provided.' }}</div>
+      </div>
+    </div>
+    <div class="modal-footer">
+      <button type="button" class="btn btn-outline" (click)="modal.close('Close click')">Close</button>
+    </div>
+  </ng-template>
+</div>

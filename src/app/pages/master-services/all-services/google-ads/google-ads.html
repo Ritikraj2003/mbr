@@ -62,13 +62,84 @@
   </section>
 
   <!-- Cycle Diagram Section -->
-  <section class="cycle-section">
+  <section class="cycle-section" *ngIf="serviceData.id !== 'website-development'">
     <div class="cycle-content">
       <h2 class="section-title" [innerHTML]="serviceData.cycleDiagram.title"></h2>
       <p class="section-desc">{{ serviceData.cycleDiagram.description }}</p>
     </div>
     <div class="cycle-visual">
       <img [src]="serviceData.cycleDiagram.image" class="cycle-image" alt="Cycle Diagram Image" />
+    </div>
+  </section>
+
+  <!-- Pricing Section (Website Development Only) -->
+  <section class="pricing-section" *ngIf="serviceData.id === 'website-development'">
+    <div class="pricing-container">
+      <!-- Card 1 -->
+      <div class="pricing-card card-startup">
+        <div class="card-header">
+          <span class="plan-type">STARTUP</span>
+          <h3 class="plan-title">Static Web</h3>
+          <p class="plan-desc">Perfect for small businesses</p>
+        </div>
+        <div class="card-body">
+          <ul class="plan-features">
+            <li><i class="las la-check-circle"></i> 5-7 Responsive Pages</li>
+            <li><i class="las la-check-circle"></i> Free Domain & Hosting (1yr)</li>
+            <li><i class="las la-check-circle"></i> Professional Email (2)</li>
+            <li><i class="las la-check-circle"></i> Basic SEO Optimization</li>
+            <li><i class="las la-check-circle"></i> WhatsApp Integration</li>
+            <li><i class="las la-check-circle"></i> Contact Forms</li>
+          </ul>
+        </div>
+        <div class="card-footer">
+          <a routerLink="/contact" class="btn btn-quote">Get Custom Quote</a>
+        </div>
+      </div>
+
+      <!-- Card 2 -->
+      <div class="pricing-card card-business">
+        <div class="card-header">
+          <span class="plan-type">BUSINESS</span>
+          <h3 class="plan-title">Dynamic Web</h3>
+          <p class="plan-desc">For growing companies</p>
+        </div>
+        <div class="card-body">
+          <ul class="plan-features">
+            <li><i class="las la-check-circle"></i> 12-15 Dynamic Pages</li>
+            <li><i class="las la-check-circle"></i> Admin Panel (CMS)</li>
+            <li><i class="las la-check-circle"></i> Lead Generation Forms</li>
+            <li><i class="las la-check-circle"></i> High Speed Optimization</li>
+            <li><i class="las la-check-circle"></i> 1 Year Premium Support</li>
+            <li><i class="las la-check-circle"></i> Google Analytics Setup</li>
+          </ul>
+        </div>
+        <div class="card-footer">
+          <a routerLink="/contact" class="btn btn-quote">Get Custom Quote</a>
+        </div>
+      </div>
+
+      <!-- Card 3 -->
+      <div class="pricing-card card-enterprise">
+        <div class="card-header">
+          <span class="plan-type">ENTERPRISE</span>
+          <h3 class="plan-title">E-commerce</h3>
+          <p class="plan-desc">Full online store solution</p>
+        </div>
+        <div class="card-body">
+          <ul class="plan-features">
+            <li><i class="las la-check-circle"></i> Unlimited Products</li>
+            <li><i class="las la-check-circle"></i> Payment Gateway Integration</li>
+            <li><i class="las la-check-circle"></i> Smart Inventory Panel</li>
+            <li><i class="las la-check-circle"></i> Client Portal & Tracking</li>
+            <li><i class="las la-check-circle"></i> Advanced Site Security</li>
+            <li><i class="las la-check-circle"></i> Priority Support</li>
+          </ul>
+        </div>
+        <div class="card-footer">
+          <a routerLink="/contact" class="btn btn-quote">Get Custom Quote</a>
+        </div>
+      </div>
     </div>
   </section>
 

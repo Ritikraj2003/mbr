@@ -1,17 +1,17 @@
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 
-import { MasterServices } from './master-services';
+import { SocialMedia } from './social-media';
 
-describe('MasterServices', () => {
-  let component: MasterServices;
-  let fixture: ComponentFixture<MasterServices>;
+describe('SocialMedia', () => {
+  let component: SocialMedia;
+  let fixture: ComponentFixture<SocialMedia>;
 
   beforeEach(async () => {
     await TestBed.configureTestingModule({
-      declarations: [MasterServices],
+      declarations: [SocialMedia],
     }).compileComponents();
 
-    fixture = TestBed.createComponent(MasterServices);
+    fixture = TestBed.createComponent(SocialMedia);
     component = fixture.componentInstance;
     await fixture.whenStable();
   });

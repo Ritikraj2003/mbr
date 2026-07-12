@@ -13,7 +13,7 @@
             they're starting out – ensuring that working with us is always a quick, easy and hassle-free experience.
           </p>
           <div class="hero-buttons">
-            <button class="btn btn-gradient">Schedule a Call »</button>
+            <button class="btn btn-gradient" routerLink="/contact">Schedule a Call »</button>
             <button class="btn btn-outline">Our Portfolio »</button>
           </div>
         </div>
@@ -93,7 +93,7 @@
     </div>
 
     <div class="services-grid">
-      <div *ngFor="let s of services" class="service-card-scene">
+      <div *ngFor="let s of services" class="service-card-scene" [routerLink]="s.link" style="cursor: pointer;">
         <div class="service-card-inner">
           <!-- Front -->
           <div class="card-front" [style.--bg-color]="s.color" [style.--icon]="'\'' + s.icon + '\''">
@@ -194,6 +194,30 @@
     <!-- Fallback if no testimonials -->
     <div class="no-testimonials" *ngIf="testimonials.length === 0">
       <p>Loading the latest reviews...</p>
+    </div>
+  </div>
+</section>
+
+<!-- ── Statistics / Achievements ──────────────────── -->
+<section class="stats-section">
+  <div class="container">
+    <div class="stats-grid">
+      <div class="stat-card-clean active-card">
+        <h3 class="stat-number">6+</h3>
+        <p class="stat-label">Years Experience</p>
+      </div>
+      <div class="stat-card-clean">
+        <h3 class="stat-number">100+</h3>
+        <p class="stat-label">Happy Clients</p>
+      </div>
+      <div class="stat-card-clean">
+        <h3 class="stat-number">1k+</h3>
+        <p class="stat-label">Projects Done</p>
+      </div>
+      <div class="stat-card-clean">
+        <h3 class="stat-number">24/7</h3>
+        <p class="stat-label">Active Support</p>
+      </div>
     </div>
   </div>
 </section>

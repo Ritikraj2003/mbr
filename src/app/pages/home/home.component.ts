@@ -25,63 +25,72 @@ export class HomeComponent implements OnInit, OnDestroy {
       icon: '📈', 
       color: 'linear-gradient(135deg, #5c190f, #8d2e1f)', 
       desc: 'Drive measurable results and ROI through data-driven campaigns and strategic targeting across top platforms.',
-      pattern: 'assets/images/pattern-growth.svg'
+      pattern: 'assets/images/pattern-growth.svg',
+      link: '/services'
     },
     { 
       title: 'Search Engine Optimisation', 
       icon: '🔍', 
       color: 'linear-gradient(135deg, #a17b35, #c5a66a)', 
       desc: 'Rank higher on Google and attract organic traffic with our advanced white-hat SEO strategies and technical audits.',
-      pattern: 'assets/images/pattern-seo.svg'
+      pattern: 'assets/images/pattern-seo.svg',
+      link: '/services/seo'
     },
     { 
       title: 'Social Media Marketing', 
       icon: '📱', 
       color: 'linear-gradient(135deg, #3a100a, #5c190f)', 
       desc: 'Build a loyal community and boost engagement with creative social strategies tailored to your brand identity.',
-      pattern: 'assets/images/pattern-social.svg'
+      pattern: 'assets/images/pattern-social.svg',
+      link: '/services/social-media'
     },
     { 
       title: 'Google Ads Marketing', 
       icon: '🎯', 
       color: 'linear-gradient(135deg, #c5a66a, #e0c283)', 
       desc: 'Maximize your reach with highly optimized Google Ads campaigns that convert searches into loyal customers.',
-      pattern: 'assets/images/pattern-google.svg'
+      pattern: 'assets/images/pattern-google.svg',
+      link: '/services/google-ads'
     },
     { 
       title: 'Website Design', 
       icon: '🎨', 
       color: 'linear-gradient(135deg, #5c190f, #a17b35)', 
       desc: 'Stunning, responsive designs that prioritize user experience and modern aesthetics for an impactful first impression.',
-      pattern: 'assets/images/pattern-design.svg'
+      pattern: 'assets/images/pattern-design.svg',
+      link: '/services/website-development'
     },
     { 
       title: 'Website Design & Development', 
       icon: '💻', 
       color: 'linear-gradient(135deg, #a17b35, #5c190f)', 
       desc: 'End-to-end development solutions that are scalable, secure, and built using the latest web technologies.',
-      pattern: 'assets/images/pattern-dev.svg'
+      pattern: 'assets/images/pattern-dev.svg',
+      link: '/services/website-development'
     },
     { 
       title: 'Online Reputation Management', 
       icon: '🛡️', 
       color: 'linear-gradient(135deg, #8d2e1f, #5c190f)', 
       desc: 'Monitor and enhance your brand image across the web to build trust and credibility with your audience.',
-      pattern: 'assets/images/pattern-orm.svg'
+      pattern: 'assets/images/pattern-orm.svg',
+      link: '/services'
     },
     { 
       title: 'Influencer Marketing', 
       icon: '🤩', 
       color: 'linear-gradient(135deg, #e0c283, #a17b35)', 
       desc: 'Connect with industry influencers to amplify your message and tap into highly engaged niche audiences.',
-      pattern: 'assets/images/pattern-influence.svg'
+      pattern: 'assets/images/pattern-influence.svg',
+      link: '/services'
     },
     { 
       title: 'Branding', 
       icon: '✨', 
       color: 'linear-gradient(135deg, #5c190f, #3a100a)', 
       desc: 'Craft a unique identity that resonates with your core values and sets you apart from the competition.',
-      pattern: 'assets/images/pattern-brand.svg'
+      pattern: 'assets/images/pattern-brand.svg',
+      link: '/services'
     }
   ];
 

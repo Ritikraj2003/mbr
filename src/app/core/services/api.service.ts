@@ -63,4 +63,17 @@ export class ApiService {
     
     return `${baseUrl}/uploads/${filename}`;
   }
+
+  // Library Contact Endpoints
+  getLibraryContacts(): Observable<any> {
+    return this.http.get<any>(`${this.apiUrl}/library-contact`);
+  }
+
+  getLibraryContactById(id: number): Observable<any> {
+    return this.http.get<any>(`${this.apiUrl}/library-contact/${id}`);
+  }
+
+  deleteLibraryContact(id: number): Observable<any> {
+    return this.http.delete<any>(`${this.apiUrl}/library-contact/${id}`);
+  }
 }

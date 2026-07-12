@@ -31,13 +31,27 @@
   .footer-col {
     .logo-text {
       margin-bottom: 25px;
+      display: flex;
+      align-items: center;
+      gap: 15px;
       
+      .logo-img {
+        width: 80px;
+        height: auto;
+        flex-shrink: 0;
+      }
+
+      .brand-text {
+        display: flex;
+        flex-direction: column;
+      }
+
       .brand-name {
         font-size: 1.8rem;
         font-weight: 800;
         color: var(--secondary);
         display: block;
-        line-height: 1;
+        line-height: 1.2;
       }
       .brand-sub {
         font-size: 0.8rem;
@@ -213,7 +227,13 @@
     padding: 60px 0 30px;
 
     .footer-grid {
-      grid-template-columns: 1fr;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 30px;
+
+      .footer-col.about,
+      .footer-col.contact {
+        grid-column: span 2;
+      }
     }
 
     .footer-bottom .bottom-content {

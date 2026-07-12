@@ -7,6 +7,7 @@ import { authGuard } from '../core/guards/auth.guard';
 
 import { ContactForm } from './contact-form/contact-form';
 import { FeedbackManagementComponent } from './feedback-management/feedback-management.component';
+import { LibraryContact } from './library-contact/library-contact';
 
 const routes: Routes = [
   { path: 'login', component: LoginComponent },
@@ -18,6 +19,7 @@ const routes: Routes = [
       { path: 'dashboard', component: DashboardComponent },
       { path: 'contact-requests', component: ContactForm },
       { path: 'feedback', component: FeedbackManagementComponent },
+      { path: 'library-contact', component: LibraryContact },
       { path: '', redirectTo: 'dashboard', pathMatch: 'full' }
     ]
   }

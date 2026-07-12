@@ -113,6 +113,7 @@
         .benefit-icon {
           background: linear-gradient(135deg, var(--primary, #5c190f), var(--secondary, #a17b35));
           -webkit-background-clip: text;
+          background-clip: text;
           -webkit-text-fill-color: transparent;
           font-size: 2rem;
         }
@@ -239,7 +240,7 @@
       gap: 0.5rem;
       font-size: 0.95rem;
       
-      i { font-size: 1.2rem; background: linear-gradient(135deg, var(--secondary, #a17b35) 0%, var(--primary, #5c190f) 100%); -webkit-background-clip: text; -webkit-text-fill-color: transparent;}
+      i { font-size: 1.2rem; background: linear-gradient(135deg, var(--secondary, #a17b35) 0%, var(--primary, #5c190f) 100%); -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent;}
     }
   }
 }
@@ -314,11 +315,136 @@
   }
 }
 
+/* PRICING SECTION */
+.pricing-section {
+  padding: 5rem 10%;
+  background: #f8f9fc;
+
+  .pricing-container {
+    max-width: 1200px;
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 2rem;
+  }
+
+  .pricing-card {
+    background: #fff;
+    border-radius: 20px;
+    overflow: hidden;
+    box-shadow: 0 10px 40px rgba(0,0,0,0.05);
+    display: flex;
+    flex-direction: column;
+    transition: transform 0.3s ease;
+    border: 1px solid rgba(0,0,0,0.05);
+
+    &:hover {
+      transform: translateY(-10px);
+    }
+
+    .card-header {
+      padding: 3rem 2rem;
+      text-align: center;
+      color: #fff;
+      border-bottom-left-radius: 40px;
+      border-bottom-right-radius: 10px;
+      
+      .plan-type {
+        font-size: 0.8rem;
+        font-weight: 700;
+        letter-spacing: 2px;
+        text-transform: uppercase;
+        margin-bottom: 1rem;
+        display: block;
+        opacity: 0.9;
+      }
+      
+      .plan-title {
+        font-size: 2.2rem;
+        font-weight: 800;
+        margin-bottom: 0.5rem;
+        color: #fff;
+      }
+      
+      .plan-desc {
+        font-size: 0.95rem;
+        opacity: 0.9;
+      }
+    }
+
+    &.card-startup .card-header {
+      background: var(--secondary, #a17b35);
+    }
+    
+    &.card-business .card-header {
+      background: var(--primary, #5c190f);
+    }
+    
+    &.card-enterprise .card-header {
+      background: #2b2b42;
+    }
+
+    .card-body {
+      padding: 2.5rem 2rem;
+      flex: 1;
+
+      .plan-features {
+        list-style: none;
+        padding: 0;
+        margin: 0;
+
+        li {
+          padding: 0.8rem 0;
+          display: flex;
+          align-items: center;
+          gap: 1rem;
+          color: #555;
+          font-size: 0.95rem;
+          font-weight: 500;
+          
+          i {
+            color: var(--secondary, #a17b35);
+            font-size: 1.3rem;
+          }
+        }
+      }
+    }
+
+    .card-footer {
+      padding: 0 2rem 2.5rem;
+      text-align: center;
+
+      .btn-quote {
+        display: inline-block;
+        width: 100%;
+        padding: 1rem;
+        border-radius: 50px;
+        font-weight: 600;
+        text-decoration: none;
+        color: #fff;
+        transition: opacity 0.3s ease;
+        font-size: 1.1rem;
+
+        &:hover {
+          opacity: 0.9;
+        }
+      }
+    }
+    
+    &.card-startup .btn-quote { background: var(--secondary, #a17b35); }
+    &.card-business .btn-quote { background: var(--primary, #5c190f); }
+    &.card-enterprise .btn-quote { background: #2b2b42; }
+  }
+}
+
 @media (max-width: 900px) {
-  .hero-section, .consultation-section, .cycle-section {
+  .hero-section, .consultation-section, .cycle-section, .pricing-section {
     flex-direction: column;
     padding: 3rem 5%;
     gap: 3rem;
+  }
+  .pricing-container {
+    grid-template-columns: 1fr;
   }
   .roadmap-container .roadmap-steps {
     grid-template-columns: 1fr;
